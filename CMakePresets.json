@@ -1,0 +1,61 @@
+{
+  "version": 6,
+  "configurePresets": [
+    {
+      "name": "win",
+      "generator": "Visual Studio 17 2022",
+      "binaryDir": "${sourceDir}/build/win",
+      "cacheVariables": {
+        "BUILD_TCP_TESTS": "OFF",
+        "BUILD_TCP_DEMOS": "OFF"
+      }
+    },
+    {
+      "name": "win-tests",
+      "inherits": "win",
+      "cacheVariables": {
+        "BUILD_TCP_TESTS": "ON"
+      }
+    },
+    {
+      "name": "win-demos",
+      "inherits": "win",
+      "cacheVariables": {
+        "BUILD_TCP_DEMOS": "ON"
+      }
+    },
+
+    {
+      "name": "linux-debug",
+      "generator": "Unix Makefiles",
+      "binaryDir": "${sourceDir}/build/linux-debug",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "BUILD_TCP_TESTS": "OFF",
+        "BUILD_TCP_DEMOS": "OFF"
+      }
+    },
+    {
+      "name": "linux-debug-tests",
+      "inherits": "linux-debug",
+      "cacheVariables": {
+        "BUILD_TCP_TESTS": "ON"
+      }
+    },
+    {
+      "name": "linux-debug-demos",
+      "inherits": "linux-debug",
+      "cacheVariables": {
+        "BUILD_TCP_DEMOS": "ON"
+      }
+    }
+  ],
+
+  "buildPresets": [
+    { "name": "win-debug-tests", "configurePreset": "win-tests", "configuration": "Debug" },
+    { "name": "win-debug-demos", "configurePreset": "win-demos", "configuration": "Debug" },
+
+    { "name": "linux-debug-tests", "configurePreset": "linux-debug-tests" },
+    { "name": "linux-debug-demos", "configurePreset": "linux-debug-demos" }
+  ]
+}
